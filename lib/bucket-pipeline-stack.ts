@@ -39,8 +39,8 @@ export class BucketPipelineStack extends Stack {
         });
 
         pipeline.addStage(dev);
-
-        pipeline.addStage(dev, {
+        const dev_validate = new Stage(this, 'Dev Validate', { env: props.env });
+        pipeline.addStage(dev_validate, {
             post: [
                 new ManualApprovalStep('Validate', {
                     comment: 'Verify the S3 bucket in the AWS console, then approve.',
