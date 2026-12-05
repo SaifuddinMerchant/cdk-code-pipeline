@@ -1,6 +1,6 @@
 import { CfnOutput, RemovalPolicy, Stack, StackProps, Stage } from 'aws-cdk-lib';
 import { BlockPublicAccess, Bucket } from 'aws-cdk-lib/aws-s3';
-import { CodePipeline, CodePipelineSource, ShellStep } from 'aws-cdk-lib/pipelines';
+import {CodePipeline, CodePipelineSource, ManualApprovalStep, ShellStep} from 'aws-cdk-lib/pipelines';
 import { Construct } from 'constructs';
 
 class BucketStack extends Stack {
@@ -17,6 +17,7 @@ class BucketStack extends Stack {
         new CfnOutput(this, 'BucketArn', { value: bucket.bucketArn });
     }
 }
+
 
 export class BucketPipelineStack extends Stack {
     constructor(scope: Construct, id: string, props: StackProps) {
@@ -38,5 +39,13 @@ export class BucketPipelineStack extends Stack {
         });
 
         pipeline.addStage(dev);
+
+        pipeline.addStage(dev, {
+            post: [
+                new ManualApprovalStep('Validate', {
+                    comment: 'Verify the S3 bucket in the AWS console, then approve.',
+                }),
+            ],
+        });
     }
 }
