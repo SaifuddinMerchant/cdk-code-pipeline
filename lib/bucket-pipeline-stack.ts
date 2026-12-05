@@ -39,7 +39,7 @@ export class BucketPipelineStack extends Stack {
         });
 
         pipeline.addStage(dev);
-        const dev_validate = new Stage(this, 'Dev Validate', { env: props.env });
+        const dev_validate = new Stage(this, 'Dev-Validate', { env: props.env });
         pipeline.addStage(dev_validate, {
             post: [
                 new ManualApprovalStep('Validate', {
