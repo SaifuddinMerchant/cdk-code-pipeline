@@ -29,7 +29,7 @@ export class BucketPipelineStack extends Stack {
                 input: CodePipelineSource.connection('SaifuddinMerchant/cdk-code-pipeline', 'main', {
                     connectionArn: 'arn:aws:codeconnections:us-east-1:884457518744:connection/08366253-ba83-424b-9b0c-9ecd0104e620',
                 }),
-                commands: ['npm ci', 'npm run build', 'npx cdk synth'],
+                commands: ['cd infra', 'npm ci', 'npm run build', 'npx cdk synth'],
                 primaryOutputDirectory: 'infra/cdk.out',
             }),
         });
